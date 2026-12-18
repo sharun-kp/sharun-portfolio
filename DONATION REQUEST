@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donation Camp for Sharun</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1220;
+  color: white;
+  line-height: 1.6;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #29364b;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #f4c76b;
+}
+
+nav button {
+  background: transparent;
+  color: white;
+  border: 1px solid #44516a;
+  padding: 9px 15px;
+  border-radius: 20px;
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+.page {
+  display: none;
+  padding: 45px 18px;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  text-align: center;
+  max-width: 750px;
+  margin: auto;
+}
+
+.tag {
+  color: #f4c76b;
+  border: 1px solid #806b40;
+  padding: 7px 15px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 58px);
+  margin: 20px 0;
+}
+
+h1 span {
+  color: #f4c76b;
+}
+
+p {
+  color: #b5c0d1;
+}
+
+.btn {
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: none;
+  margin: 15px 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary {
+  background: #f4c76b;
+  color: #172033;
+}
+
+.secondary {
+  background: #1b2940;
+  color: white;
+  border: 1px solid #40506a;
+}
+
+.container {
+  max-width: 950px;
+  margin: 35px auto;
+}
+
+.card {
+  background: #152238;
+  border: 1px solid #30405a;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.goal {
+  font-size: 45px;
+  color: #f4c76b;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #526078;
+  background: #0b1220;
+  color: white;
+  font-size: 18px;
+}
+
+.quick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.quick button {
+  padding: 10px 15px;
+  background: #263650;
+  color: white;
+  border: 1px solid #526078;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.error {
+  color: #ff8585;
+  margin-top: 10px;
+}
+
+.qr {
+  background: white;
+  padding: 12px;
+  border-radius: 15px;
+  width: min(100%, 280px);
+  margin: 20px auto;
+  display: block;
+}
+
+.upi {
+  color: #f4c76b;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #30405a;
+  color: #9ba9bd;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">S | Sharun KP</div>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('donate')">Donate</button>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+
+  <div class="hero">
+    <div class="tag">A Personal Savings Milestone</div>
+
+    <h1>Donation Camp <span>for Sharun</span></h1>
+
+    <p>
+      Help Sharun achieve his first
+      ₹1,00,000 savings milestone.
+      Every contribution is appreciated.
+    </p>
+
+    <button class="btn primary"
+      onclick="showPage('donate')">
+      Donate Now →
+    </button>
+  </div>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>My First Savings Goal</h2>
+
+      <div class="goal">₹1,00,000</div>
+
+      <p>My first one lakh savings dream.</p>
+    </div>
+
+    <div class="card">
+      <h2>Why Support Sharun?</h2>
+
+      <p>
+        This is a personal fundraising appeal
+        to help Sharun build his first savings
+        of ₹1 lakh.
+
+        Your support, whether big or small,
+        means a lot.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DONATE PAGE -->
+<section id="donate" class="page">
+
+  <div class="container">
+
+    <div class="card">
+
+      <h1 style="font-size:35px;text-align:center">
+        Support <span>Sharun</span>
+      </h1>
+
+      <p style="text-align:center">
+        Choose your contribution amount.
+      </p>
+
+      <label for="amount">Donation Amount (₹)</label>
+
+      <input
+        type="number"
+        id="amount"
+        placeholder="Enter amount"
+        min="1000"
+        max="10000"
+        step="1"
+      >
+
+      <p>Minimum: ₹1,000 | Maximum: ₹10,000</p>
+
+      <div class="quick">
+        <button onclick="setAmount(1000)">₹1,000</button>
+        <button onclick="setAmount(2000)">₹2,000</button>
+        <button onclick="setAmount(5000)">₹5,000</button>
+        <button onclick="setAmount(10000)">₹10,000</button>
+      </div>
+
+      <p id="error" class="error"></p>
+
+      <button class="btn primary"
+        style="width:100%"
+        onclick="payNow()">
+        Pay with UPI
+      </button>
+
+      <button class="btn secondary"
+        style="width:100%"
+        onclick="copyUPI()">
+        Copy UPI ID
+      </button>
+
+      <hr style="border-color:#40506a;margin:25px 0">
+
+      <h2 style="text-align:center">
+        Scan & Pay
+      </h2>
+
+      <!-- Replace qr.png with your actual QR image file -->
+      <img src="qr.png" class="qr"
+        alt="Sharun UPI payment QR code">
+
+      <div class="upi">
+        UPI ID: sharunkp08@okicici
+      </div>
+
+      <p style="text-align:center;margin-top:15px">
+        Scan using any UPI application.
+      </p>
+
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  Donation Camp for Sharun © 2026
+  <br>
+  Personal savings support. Not a registered charity.
+</footer>
+
+<script>
+
+const UPI_ID = "sharunkp08@okicici";
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  window.scrollTo(0, 0);
+}
+
+function setAmount(value) {
+  document.getElementById("amount").value = value;
+  document.getElementById("error").innerText = "";
+}
+
+function getAmount() {
+  const field = document.getElementById("amount");
+  const amount = Number(field.value);
+  const error = document.getElementById("error");
+
+  if (
+    field.value.trim() === "" ||
+    !Number.isInteger(amount) ||
+    amount < 1000 ||
+    amount > 10000
+  ) {
+    error.innerText =
+      "Please enter a whole amount between ₹1,000 and ₹10,000.";
+    return null;
+  }
+
+  error.innerText = "";
+  return amount;
+}
+
+function payNow() {
+  const amount = getAmount();
+
+  if (amount === null) return;
+
+  const params = new URLSearchParams({
+    pa: UPI_ID,
+    pn: "Sharun KP",
+    am: amount.toFixed(2),
+    cu: "INR",
+    tn: "Personal savings support for Sharun"
+  });
+
+  window.location.href = "upi://pay?" + params.toString();
+}
+
+async function copyUPI() {
+  try {
+    await navigator.clipboard.writeText(UPI_ID);
+    alert("UPI ID copied successfully!");
+  } catch (error) {
+    alert("UPI ID: " + UPI_ID);
+  }
+}
+
+</script>
+
+</body>
+</html>
